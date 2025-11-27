@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="hero-section mb-4">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold">Welcome to My Flask Website</h1>
+        <p class="fs-5">A modern, clean website built with Flask, Bootstrap, and SQLite.</p>
+        <a class="btn btn-primary btn-lg mt-3" href="/contact" role="button">Contact Us</a>
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Fast & Lightweight</h5>
+                <p class="card-text">Flask provides a simple and fast framework for building web apps.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Bootstrap UI</h5>
+                <p class="card-text">Beautiful responsive design with Bootstrap 5 for all devices.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Database Ready</h5>
+                <p class="card-text">Save your data easily with SQLAlchemy and SQLite integration.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center my-5">
+    <h2>Get Started Today</h2>
+    <p>Build your Flask website quickly and efficiently.</p>
+    <a class="btn btn-success btn-lg" href="/contact">Send a Message</a>
+</div>
+{% endblock %}
