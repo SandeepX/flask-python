@@ -31,8 +31,21 @@ def admin_logout():
 def admin_messages():
     if not session.get('admin_logged_in'):
         return redirect('/admin/login')
-    messages = AuthService.get_messages()
-    return render_template("admin_messages.html", messages=messages)
+
+    page = request.args.get('page', 1, type=int)
+    search_query = request.args.get('q', '', type=str)
+
+    pagination = ContactService.get_messages(page=page, per_page=5, search_query=search_query)
+
+    messages = pagination.items if pagination else []
+
+    return render_template(
+        "admin_messages.html",
+        messages=messages,
+        pagination=pagination,
+        search_query=search_query
+    )
+
 
 @admin_bp.route("/messages/delete/<int:message_id>", methods=["POST"])
 def delete_message(message_id):
@@ -41,3 +54,10 @@ def delete_message(message_id):
 
     ContactService.delete_message(message_id)
     return redirect(url_for("admin.admin_messages"))
+
+@admin_bp.route("/messages/export")
+def export_messages():
+    if not session.get('admin_logged_in'):
+        return redirect('/admin/login')
+
+    return ContactService.export_messages_to_csv()
