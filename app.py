@@ -1,51 +1,24 @@
-from flask import Flask, render_template, request, redirect
-from models.contact import db, Contact
+from flask import Flask
+from models import db
 from flask_migrate import Migrate
-from sqlalchemy import desc
+
+# import blueprints
+from routes.public import public_bp
+from routes.admin_routes import admin_bp
+
 app = Flask(__name__)
+app.secret_key = "super-secret-key"
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///flask.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.secret_key = "admin-secret-key"
 
 db.init_app(app)
 migrate = Migrate(app, db)
-@app.route("/")
-def home():
-    return render_template("index.html", title="Home")
 
-@app.route("/about")
-def about():
-    return render_template("about.html", title="About")
-
-
-@app.route("/contact", methods=["GET", "POST"])
-def contact():
-    if request.method == "POST":
-        name = request.form["name"]
-        email = request.form["email"]
-        message = request.form["message"]
-
-        new_contact = Contact(name=name, email=email, message=message)
-        db.session.add(new_contact)
-        db.session.commit()
-
-        return redirect("/success")
-
-    return render_template("contact.html")
-
-
-@app.route("/success")
-def success():
-    return render_template("success.html")
-
-
-# === ADMIN PAGE ===
-@app.route("/contact/messages")
-def admin_messages():
-    messages = Contact.query.order_by(desc(Contact.id)).all()
-   # print(messages)
-    return render_template("admin_messages.html", messages=messages)
-
+# Register blueprints
+app.register_blueprint(public_bp)
+app.register_blueprint(admin_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)

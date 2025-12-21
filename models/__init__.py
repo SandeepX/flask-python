@@ -7,3 +7,4 @@ db = SQLAlchemy()
 from .contact import Contact
 # from .user import User
 # from .product import Product
+from .admin import Admin
