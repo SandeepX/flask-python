@@ -5,6 +5,7 @@ from flask_migrate import Migrate
 # import blueprints
 from routes.public import public_bp
 from routes.admin_routes import admin_bp
+from routes.api_routes import api_bp
 
 app = Flask(__name__)
 app.secret_key = "super-secret-key"
@@ -19,6 +20,8 @@ migrate = Migrate(app, db)
 # Register blueprints
 app.register_blueprint(public_bp)
 app.register_blueprint(admin_bp)
+
+app.register_blueprint(api_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)
